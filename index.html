@@ -1,0 +1,203 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Hill Climb — Adventure 2D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-mark">HC</span>
+        <span>HILL CLIMB <small>ADVENTURE 2D</small></span>
+      </a>
+      <div class="wallet">
+        <span>🪙 <b id="coinBalance">0</b></span>
+        <span>💎 <b id="gemBalance">0</b></span>
+      </div>
+      <button class="icon-btn" id="soundToggle">🔊</button>
+    </header>
+
+    <main>
+      <section id="menuScreen" class="screen active">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">THE HILLS ARE CALLING</p>
+            <h1>Drive beyond<br><em>the limits.</em></h1>
+            <p class="hero-sub">
+              Climb wild terrain, master the air
+              and build your dream ride.
+            </p>
+            <button class="primary-btn" id="playBtn">
+              PLAY NOW →
+            </button>
+          </div>
+          <div class="hero-art">
+            <div class="sun"></div>
+            <div class="mountain m1"></div>
+            <div class="mountain m2"></div>
+            <div class="hero-car">🏎️</div>
+          </div>
+        </div>
+
+        <div class="menu-grid">
+          <button class="menu-card" data-screen="garageScreen">
+            <span>🛠️</span>
+            <b>GARAGE</b>
+            <small>Build your ride</small>
+          </button>
+          <button class="menu-card" data-screen="mapScreen">
+            <span>🌍</span>
+            <b>WORLDS</b>
+            <small>Choose a location</small>
+          </button>
+          <button class="menu-card" data-screen="missionScreen">
+            <span>🏆</span>
+            <b>MISSIONS</b>
+            <small>Earn rewards</small>
+          </button>
+        </div>
+
+        <div class="tip-strip">
+          💡 TIP: Tap JUMP or press SPACE to clear rocks and logs.
+        </div>
+      </section>
+
+      <section id="gameScreen" class="screen game-screen">
+        <div class="game-top">
+          <button class="small-btn" id="quitBtn">← MENU</button>
+          <div class="run-stat">
+            <small>DISTANCE</small>
+            <b id="distance">0 m</b>
+          </div>
+          <div class="run-stat">
+            <small>RUN COINS</small>
+            <b id="runCoins">0</b>
+          </div>
+          <div class="run-stat">
+            <small>BEST</small>
+            <b id="bestDistance">0 m</b>
+          </div>
+          <button class="small-btn" id="pauseBtn">Ⅱ</button>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="gameCanvas" width="1000" height="560"></canvas>
+
+          <div class="game-message" id="gameMessage"></div>
+
+          <div class="fuel-wrap">
+            ⛽
+            <div class="meter"><i id="fuelFill"></i></div>
+          </div>
+
+          <div class="nitro-wrap">
+            ⚡
+            <div class="meter"><i id="nitroFill"></i></div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="drive-controls">
+            <button class="control-btn" id="brakeBtn">
+              ◀<small>BRAKE</small>
+            </button>
+            <button class="control-btn" id="gasBtn">
+              ▶<small>GAS</small>
+            </button>
+          </div>
+
+          <button class="jump-btn" id="jumpBtn">
+            ⬆ <b>JUMP</b>
+          </button>
+
+          <div class="air-controls">
+            <button class="control-btn" id="tiltLeftBtn">
+              ↶<small>LEAN</small>
+            </button>
+            <button class="control-btn" id="tiltRightBtn">
+              ↷<small>LEAN</small>
+            </button>
+          </div>
+        </div>
+
+        <p class="control-hint">
+          ← / → Drive · SPACE Jump · A / D Balance · P Pause · SHIFT Boost
+        </p>
+      </section>
+
+      <section id="garageScreen" class="screen">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">YOUR COLLECTION</p>
+            <h2>THE GARAGE</h2>
+          </div>
+          <button class="small-btn back-btn">← BACK</button>
+        </div>
+
+        <div class="garage-layout">
+          <div class="vehicle-stage">
+            <div class="vehicle-preview" id="vehiclePreview">🚙</div>
+            <h3 id="vehicleName">Trail Scout</h3>
+            <p id="vehicleDescription"></p>
+            <div class="vehicle-stats" id="vehicleStats"></div>
+          </div>
+
+          <div class="upgrade-panel">
+            <h3>UPGRADES</h3>
+            <div id="upgradeList"></div>
+          </div>
+        </div>
+
+        <div class="vehicle-list" id="vehicleList"></div>
+      </section>
+
+      <section id="mapScreen" class="screen">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">PICK YOUR CHALLENGE</p>
+            <h2>EXPLORE WORLDS</h2>
+          </div>
+          <button class="small-btn back-btn">← BACK</button>
+        </div>
+        <div class="world-grid" id="worldGrid"></div>
+      </section>
+
+      <section id="missionScreen" class="screen">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">PLAY WITH PURPOSE</p>
+            <h2>MISSIONS & TROPHIES</h2>
+          </div>
+          <button class="small-btn back-btn">← BACK</button>
+        </div>
+        <div class="mission-list" id="missionList"></div>
+        <div class="achievement-panel">
+          <h3>🏅 ACHIEVEMENTS</h3>
+          <div id="achievementList"></div>
+        </div>
+      </section>
+
+      <section id="resultScreen" class="screen result-screen">
+        <div class="result-card">
+          <p class="eyebrow">RUN COMPLETE</p>
+          <h2 id="resultTitle">NICE DRIVE!</h2>
+          <div class="result-number" id="resultDistance">0 m</div>
+          <p>Distance travelled</p>
+          <div class="result-rewards" id="resultRewards"></div>
+          <button class="primary-btn" id="retryBtn">DRIVE AGAIN →</button>
+          <button class="text-btn" id="resultMenuBtn">Back to menu</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>HILL CLIMB ADVENTURE 2D</footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
